@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shieldora</title>
+  <style>
+    :root { color-scheme: light; font: 14px system-ui, sans-serif; }
+    body { width: 340px; margin: 0; padding: 16px; color: #172033; }
+    h1 { margin: 0 0 3px; font-size: 21px; }
+    .tagline { margin: 0 0 16px; color: #68758b; }
+    .toggle { display: flex; align-items: center; gap: 8px; margin: 12px 0 16px; }
+    .toggle label { margin: 0; font-weight: 600; }
+    label { display: block; margin: 12px 0 6px; font-weight: 600; }
+    input[type="text"] { box-sizing: border-box; width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #cbd2df; border-radius: 7px; }
+    button { padding: 8px 11px; border: 0; border-radius: 7px; background: #263d70; color: white; cursor: pointer; }
+    button.secondary { background: #e9edf5; color: #172033; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .line { display: flex; gap: 8px; margin-top: 7px; }
+    .line input { flex: 1; }
+    ul { margin: 7px 0 12px; padding-left: 20px; }
+    li { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; overflow-wrap: anywhere; }
+    li span { min-width: 0; overflow-wrap: anywhere; }
+    .current { padding: 10px; border: 1px solid #e0e5ed; border-radius: 8px; background: #f7f9fc; }
+    .current small { display: block; margin-bottom: 7px; color: #68758b; }
+    .status { min-height: 18px; margin-top: 12px; color: #26734d; font-size: 12px; }
+    .hint { color: #68758b; font-size: 12px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <h1>Shieldora</h1>
+  <p class="tagline">Browse freely. Stay protected.</p>
+
+  <div class="toggle">
+    <input id="enabled" type="checkbox">
+    <label for="enabled">Redirect protection enabled</label>
+  </div>
+
+  <section class="current">
+    <small id="currentDomain">Checking current website…</small>
+    <button id="protectCurrent" type="button">Protect this website</button>
+  </section>
+
+  <label for="protectedInput">Protected websites</label>
+  <div class="line">
+    <input id="protectedInput" type="text" placeholder="example.com" autocomplete="off">
+    <button id="addProtected" type="button">Add</button>
+  </div>
+  <ul id="protectedList"></ul>
+
+  <label for="allowedInput">Allowed destination domains</label>
+  <div class="line">
+    <input id="allowedInput" type="text" placeholder="accounts.example.net" autocomplete="off">
+    <button id="addAllowed" type="button">Add</button>
+  </div>
+  <ul id="allowedList"></ul>
+
+  <p class="hint">Shieldora blocks top-level navigation from a protected website to other domains, except destinations you allow. Legitimate external links may also be blocked.</p>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
